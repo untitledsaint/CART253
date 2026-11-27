@@ -50,7 +50,11 @@ third entry in the journal, the variables prototyping was actually not as hard a
  I will be sure to give it some more thought and it everything will materialize more by next week if things go well.
 
 
-
+## november 27 2026 REFLECTIVE JOURNAL 2
+// Second entry about the final project ; this will talk about the direction I will be heading and what I will be trying to achieve realistically. I've decided to head towards the expansion of my previous prototype, about mind control. I think the concept of it is very interesting and i believe would put the user interacting with the project to think about complex questions and perhaps maybe even themes of control. I can effectively think of a handful of ways to expand it. Such as, of course adding way more dialogue that comes from actual transcripts/recordings of MKUltra experiments, adding some kind of element of choice like questions it can ask you, adding pictures to emphasize weirdness... and other elements i can think to add later after writing this. Again I'll be saying this but I need to be realistic about what I want to do with this project. I have this idea of it in my head that would be really awesome to make so hopefully it can live up to the vision.
+I haven't had much time to progress since last week's reflective journal due to other class projects that have been quite overwhelming in these finals period. I did note down on google docs my vision and ideally what I want this prototype to be, and I wish i had more time to borrow in order to make what I want to make. I also couldn't come to class today due to what I believe was a panic attack right after leaving my house, and out of worry I stayed home trying to recover.
+ I was sad to miss the feedback period of the class but I might as well say it here :
+ I think the class structure is very interesting and unlike some past professors I had and their ways of teaching, I really enjoyed this way of conducting the classes. The weekly challenge and prototyping helps with memorizing and being consistent. Questions are answered with great explaination + we are all encouraged to ask which is refreshing. I also love the little prototyping demonstration in the beginning of each class after seeing everyones works. I will say that the only thing I would have liked more was a more in depth look at the learning materials. I felt like they were super useful but I was personally struggling to efficiently learn them as much as I had hoped I would. 
 
 
 
