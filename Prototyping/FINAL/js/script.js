@@ -2,7 +2,8 @@
  * would you kindly?
  * antonyhatem
  * 
- * Made a dialogue box containing documented CIA MKUltra hypnosis sentences and trippy visuals to put you in the mood. Each time you advance the dialogue, the colours change too.
+ * Made a dialogue box containing documented CIA MKUltra hypnosis sentences and trippy visuals to put you in the mood. 
+ * Each time you advance the dialogue, the colours change too.
  */
 
 "use strict";
@@ -19,6 +20,9 @@ let dialogues = [
 let currentDialogue = 0;
 
 let backgroundColours = [250, 180, 50, 320, 120];
+
+//
+let backgroundPatterns = [0, 1, 0, 1, 0];
 /**
  * makes canvas
 */
@@ -41,12 +45,14 @@ function draw() {
     randomSeed(1);
     let y = height / 2;
     
-
+    //draws backgrounds
     function drawBackground() {
     //makes grids of lines (that are circles in my case) consistent all over the canvas
     //loop in a loop of a loop in x, y and z axis.
 
     let step = 40;
+
+    let currentPattern = backgroundPatterns[currentDialogue];
 
     for (let x = 0; x <= width; x += step) {
         for (let y = 0; y <= width; y += step) {
@@ -64,13 +70,21 @@ function draw() {
 
                 //changes background colour based on the dialogue.
                 fill(backgroundColours[currentDialogue], saturation, 100);
-
+                //draws background og back pattern when selected
+                if (currentPattern === 0) {
                 
                 //very thin and stretched circle, which is basically the lines you see
-            
+
+                rotate(frameCount * 1 / 100);
                 ellipse(10, 30, 0.6, 333);
 
-                
+                }
+                // second background pattern
+                else if (currentPattern === 1) {
+                    //thicker and more condensed lines
+                    rotate(frameCount * 0.006 + x * 0.01 + y * 0.004);
+                    ellipse(10, 30, 0.8, 333);
+                }
 
                 pop();
         }
