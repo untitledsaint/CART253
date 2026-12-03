@@ -21,8 +21,8 @@ let currentDialogue = 0;
 
 let backgroundColours = [250, 180, 50, 320, 120];
 
-//
-let backgroundPatterns = [0, 1, 0, 1, 0];
+//each background assigned for each dialogue 
+let backgroundPatterns = [0, 1, 2, 1, 0];
 /**
  * makes canvas
 */
@@ -84,6 +84,15 @@ function draw() {
                     //thicker and more condensed lines
                     rotate(frameCount * 0.006 + x * 0.01 + y * 0.004);
                     ellipse(10, 30, 0.8, 333);
+                }
+
+                else if (currentPattern === 2) {
+                    rotate(frameCount * 0.004 + (x - y) * 0.008);
+                    noFill();
+                    stroke(backgroundColours[currentDialogue], 80, 80);
+                    strokeWeight(1);
+                    //changes size based on position
+                    ellipse(10, 30, 5 + x / 20, 40 + y / 5);
                 }
 
                 pop();
