@@ -33,20 +33,24 @@ function setup() {
 function draw() {
     background(0);
 
+    drawBackground();
+    drawTextbox();
 
-    /**
- * ALL CODE BELOW IS HEAVILY HEAVILY INSPIRED FROM PIPPIN BARR'S IN CLASS DEMONSTRATION OF LOOPS. 
- *--------------------------------------------------------------------------------------------------
-*/
+
+  
     randomSeed(1);
     let y = height / 2;
-    let step = 40;
+    
 
+    function drawBackground() {
     //makes grids of lines (that are circles in my case) consistent all over the canvas
     //loop in a loop of a loop in x, y and z axis.
+
+    let step = 40;
+
     for (let x = 0; x <= width; x += step) {
         for (let y = 0; y <= width; y += step) {
-            for (let z = 0; z <= width; z += step) {
+             
                 push();
                 //moves inital drawing position coordinates
                 translate(x,y);
@@ -72,10 +76,11 @@ function draw() {
         }
     }   
 }
- /**
- * ALL CODE ABOVE IS HEAVILY HEAVILY INSPIRED  FROM PIPPIN BARR'S IN CLASS DEMONSTRATION OF LOOPS. 
- --------------------------------------------------------------------------------------------------
-*/
+    }
+ 
+function drawTextbox() {
+
+
 
 //draws textbox
 colorMode(RGB);
@@ -92,6 +97,7 @@ textAlign(CENTER, CENTER);
 text(dialogues[currentDialogue], 500, 500);
 
 }
+
 //advances dialogue after clicking
 function mousePressed() {
     currentDialogue++;
