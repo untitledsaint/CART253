@@ -1,8 +1,11 @@
-
+/**
+ * would you kindly?
+ * antonyhatem
+ * 
+ * Made a dialogue box containing documented CIA MKUltra hypnosis sentences and trippy visuals to put you in the mood. Each time you advance the dialogue, the colours change too.
+ */
 
 "use strict";
-
-var stage = 0;
 
 //array to store all dialogues
 let dialogues = [
@@ -28,9 +31,6 @@ function setup() {
  * draws everything
 */
 function draw() {
-
-    if (stage == 1) {
-
     background(0);
 
 
@@ -72,16 +72,10 @@ function draw() {
         }
     }   
 }
-
-
-
-
-
-
-
-
-    
- 
+ /**
+ * ALL CODE ABOVE IS HEAVILY HEAVILY INSPIRED  FROM PIPPIN BARR'S IN CLASS DEMONSTRATION OF LOOPS. 
+ --------------------------------------------------------------------------------------------------
+*/
 
 //draws textbox
 colorMode(RGB);
@@ -97,7 +91,7 @@ textSize(15);
 textAlign(CENTER, CENTER);
 text(dialogues[currentDialogue], 500, 500);
 
-
+}
 //advances dialogue after clicking
 function mousePressed() {
     currentDialogue++;
@@ -107,7 +101,8 @@ function mousePressed() {
         currentDialogue = 0;
     }
 }
-    
-}
-}
+
+
+
+
     
