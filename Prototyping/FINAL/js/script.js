@@ -23,6 +23,14 @@ let backgroundColours = [250, 180, 50, 320, 120];
 
 //each background assigned for each dialogue 
 let backgroundPatterns = [0, 1, 2, 1, 0];
+
+//shows what screen is displayed
+let currentScreen = "start";
+
+let  screenSwitch = 0;
+
+
+
 /**
  * makes canvas
 */
@@ -37,11 +45,37 @@ function setup() {
 function draw() {
     background(0);
 
+if (currentScreen === "start") {
+    drawStartScreen();
+
+}
+else if (currentScreen ==="experience") {
+
+    screenSwitch++;
+
     drawBackground();
     drawTextbox();
+}
+//makes the start screen 
+function drawStartScreen() {
+    noStroke();
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(35);
+    text("WOULD YOU KINDLY?", 500, 350);
+
+    rectMode(CENTER);
+    fill(30);
+    stroke(255);
+    rect(500, 785, 300, 70);
+
+    noStroke();
+    fill(255);
+    textSize(20);
+    text("OPEN FILE", 500, 785);
 
 
-  
+}
     randomSeed(1);
     let y = height / 2;
     
@@ -81,11 +115,11 @@ function draw() {
                 }
                 // second background pattern
                 else if (currentPattern === 1) {
-                    //thicker and more condensed lines
+                    //rotates and scales ellipses
                     rotate(frameCount * 0.006 + x * 0.01 + y * 0.004);
                     ellipse(10, 30, 0.8, 333);
                 }
-
+                // third background pattern
                 else if (currentPattern === 2) {
                     rotate(frameCount * 0.004 + (x - y) * 0.008);
                     noFill();
@@ -130,6 +164,7 @@ function mousePressed() {
         currentDialogue = 0;
     }
 }
+
 
 
 
