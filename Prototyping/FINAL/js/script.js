@@ -385,8 +385,19 @@ function drawAssessment() {
     //adds both counters together to display the total responses
     text("TOTAL RESPONSES: " + (resistCount + cooperateCount), 210, 465);
 
+    //determines the final subject assessment based on choices
+    if (resistCount > cooperateCount) {
+        text("SUBJECT STATUS: NON-COMPLIANT", 210, 515);
+    }
+    else if (cooperateCount > resistCount) {
+        text("SUBJECT STATUS: COMPLIANT", 210, 515);
+    }
+    else {
+        text("SUBJECT STATUS: INCONCLUSIVE", 210, 515);
+    }
+
     //mini loop to make rows of censored bars
-    for (let y = 510; y < 620; y += 38) {
+    for (let y = 550; y < 650; y += 38) {
         rect(210, y, 790 - y / 2, 22);
     }
 
@@ -418,7 +429,7 @@ function drawAssessment() {
 
     fill(20);
     textSize(12);
-    text("PSYCHOLOGICAL EVALUATION", 500, 855);
+    text(" PSYCHOLOGICAL EVALUATION", 500, 855);
 
     pop();
 }
