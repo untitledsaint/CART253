@@ -22,10 +22,10 @@ let dialogues = [
 //tracks the current dialogue displayed
 let currentDialogue = 0;
 
-let backgroundColours = [250, 180, 50, 320, 120, 0, 220];
+let backgroundColours = [250, 180, 50, 320, 120, 0, 220, 0];
 
 //each background assigned for each dialogue 
-let backgroundPatterns = [0, 1, 2, 1, 0, 3, 4];
+let backgroundPatterns = [0, 1, 2, 1, 0, 3, 4, 0];
 
 //shows what screen is displayed
 let currentScreen = "start";
@@ -59,6 +59,10 @@ function draw(){
 
         drawBackground();
         drawTextbox();
+
+        if (isChoiceDialogue()) {
+            drawChoices();
+        }
     }
 }
 
@@ -260,6 +264,40 @@ function drawTextbox() {
 
     text('"' + dialogues[currentDialogue] + '"', 180, 430, 640, 140);
 
+}
+
+// checks if the current dialogue is a choice dialogue
+function isChoiceDialogue() {
+
+    return currentDialogue === 1 ||
+           currentDialogue === 3 ||
+           currentDialogue === 5;
+}
+
+function drawChoices() {
+//keeps button drawing settings apart from rest
+
+    push();
+
+    colorMode(RGB);
+    rectMode(CENTER);
+//button outline
+    fill(20);
+    stroke(255);
+    strokeWeight(2);
+//2 choices buttons
+    rect(320, 650, 300, 70);
+    rect(680, 650, 300, 70);
+
+    noStroke();
+    fill(255);
+    textSize(18);
+    textAlign(CENTER, CENTER);
+//text for the choices buttons
+    text("RESIST", 320, 650);
+    text("DO NOT RESIST", 680, 650);
+
+    pop();
 }
 
 //advances dialogue after clicking
