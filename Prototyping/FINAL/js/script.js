@@ -230,7 +230,12 @@ function drawBackground() {
         noStroke();
         fill(backgroundColours[currentDialogue], 65, 75);
 
-
+        for (let i = 0; i < 180; i++) {
+            rotate(0.18);
+            ellipse(i * 2.4, 0, 2, 6 + i / 10);
+            ellipse(-i * 2.4, 0, 2, 6 + i / 10);
+        }
+        pop();
     }
 }
 
@@ -288,5 +293,9 @@ function keyPressed() {
     if (keyCode === ESCAPE) {
 
         currentScreen = "start";
+        currentDialogue = 0;
+        screenSwitch = 0;
+
+        return false;
     }
 }
