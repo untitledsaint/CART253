@@ -2,22 +2,22 @@
 
 antonyhatem
 
-[WOULD YOU KINDLY View Project Here](URL_FOR_THE_RUNNING_PROJECT)
+[WOULD YOU KINDLY ? -- View Project Here](https://untitledsaint.github.io/CART253/Prototyping/FINAL/)
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+A linear psychological evaluation experience where you the user are victim to the MKUltra brainwashing program. You are being subjected to a series of manipulative prompts where you have the choice to accept or reject your state of being. Hypnotic visuals are used to enhance the experience and induce this trance-like state upon you.
+ A final assessment will determine your compliance. 
 
 ## Attribution
 
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
-
-> - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+Every and all bits of code was one way or another inspired by Pippin Barr, Pippin Barr's learning material, Pippin Barr's in class demonstrations and my own learnt knowledge of javascript. 
+Some dialogue regarding 'Project MKUltra' were exageratted and fictional with some heavily inspired and derived from the following sources: 
+> - [senate-hearing](https://www.govinfo.gov/content/pkg/CHRG-95shrg96408O/text/CHRG-95shrg96408O.txt)
+> - [more-senate-hearings](https://www.intelligence.senate.gov/1977/08/03/hearings-joint-hearing-subcommittee-health-and-scientific-research-committee-human-resources-project/)
+> 
+> - This project also uses [p5.js](https://p5js.org).
 
 ## License
-
-This bit could include the license you want to apply to your work. For example:
 
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
