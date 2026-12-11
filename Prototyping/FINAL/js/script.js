@@ -33,6 +33,12 @@ let currentScreen = "start";
 //tracks the screen switching
 let screenSwitch = 0;
 
+//tracks how many times the user selects resist
+let resistCount = 0;
+
+//tracks how many times the user selects do not resist
+let cooperateCount = 0;
+
 
 
 /**
@@ -266,7 +272,6 @@ function drawTextbox() {
 
 }
 
-// checks if the current dialogue is a choice dialogue
 function isChoiceDialogue() {
 
     return currentDialogue === 1 ||
@@ -275,29 +280,60 @@ function isChoiceDialogue() {
 }
 
 function drawChoices() {
-//keeps button drawing settings apart from rest
 
     push();
 
     colorMode(RGB);
     rectMode(CENTER);
-//button outline
-    fill(20);
+
     stroke(255);
     strokeWeight(2);
-//2 choices buttons
+
+    //changes the color of the resist button when hovered on
+    if (mouseX > 170 && mouseX < 470 &&
+        mouseY > 615 && mouseY < 685) {
+        fill(70);
+    }
+    else {
+        fill(20);
+    }
+
     rect(320, 650, 300, 70);
+    //changes the color of the do not resist button when hovered on
+    if (mouseX > 530 && mouseX < 830 &&
+        mouseY > 615 && mouseY < 685) {
+        fill(70);
+    }
+    else {
+        fill(20);
+    }
+
     rect(680, 650, 300, 70);
 
     noStroke();
     fill(255);
     textSize(18);
     textAlign(CENTER, CENTER);
-//text for the choices buttons
+
     text("RESIST", 320, 650);
     text("DO NOT RESIST", 680, 650);
 
     pop();
+}
+
+//separate function to advance dialogue without repeating the same code for both buttons
+function advanceDialogue() {
+
+    currentDialogue++;
+
+    //when dialogue is exhausted, it returns to the first one of the array.
+    if (currentDialogue >= dialogues.length) {
+        currentDialogue = 0;
+
+        //resets the counters when the dialogue loops back to the beginning
+        resistCount = 0;
+        cooperateCount = 0;
+    }
 }
 
 //advances dialogue after clicking
@@ -311,15 +347,44 @@ function mousePressed() {
             currentScreen = "experience";
             currentDialogue = 0;
             screenSwitch = 0;
+
+            //resets the previous choices when opening the file again
+            resistCount = 0;
+            cooperateCount = 0;
         }
     }
     // makes sure dialogue advances only after the user clicks the open file button
     else if (currentScreen === "experience") {
-        currentDialogue++;
 
-        //when dialogue is exhausted, it returns to the first one of the array.
-        if (currentDialogue >= dialogues.length) {
-            currentDialogue = 0;
+        //checks if the current dialogue requires the user to make a choice
+        if (isChoiceDialogue()) {
+
+            //checks if the user clicked the resist button
+            if (mouseX > 170 && mouseX < 470 &&
+                mouseY > 615 && mouseY < 685) {
+
+                //adds one to the resistance counter
+                resistCount++;
+
+                //advances to the next dialogue
+                advanceDialogue();
+            }
+
+            //checks if the user clicked the do not resist button
+            else if (mouseX > 530 && mouseX < 830 &&
+                     mouseY > 615 && mouseY < 685) {
+
+                //adds one to the cooperation counter
+                cooperateCount++;
+
+                //advances to the next dialogue
+                advanceDialogue();
+            }
+        }
+
+        //advances dialogue normally if no choice is required
+        else {
+            advanceDialogue();
         }
     }
 
