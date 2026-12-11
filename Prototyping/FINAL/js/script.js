@@ -97,7 +97,7 @@ function drawStartScreen() {
     line(210, 310, 790, 310);
 
     //doc info about subject etc
-   nostroke();
+   noStroke();
    textSize(20);
    text("FILE NUMBER", 210, 355);
    text("SUBJECT", 210, 415);
@@ -107,25 +107,31 @@ function drawStartScreen() {
    rect(405, 340, 320, 30);
    rect(350, 400, 410, 30);
 
-   
+   //mini loop to make rows of censored bars instead of manually doing so
+   for (let y = 510; y < 680; y += 38) {
+    rect(210, y, 790 - y / 2, 22);
+   }
 
-    noStroke();
-    fill(255);
+
+
     textAlign(CENTER, CENTER);
-    textSize(35);
-    text("WOULD YOU KINDLY?", 500, 350);
+    textSize(24);
+    text("WOULD YOU KINDLY?", 500, 725);
 
     rectMode(CENTER);
-    fill(30);
-    stroke(255);
+    fill(20);
     rect(500, 785, 300, 70);
 
-    noStroke();
+
     fill(255);
     textSize(20);
     text("OPEN FILE", 500, 785);
 
-
+   fill(20);
+   textSize(12);
+   text("FOR EYES ONLY", 500, 800);
+   
+   pop();
 }
     randomSeed(1);
     let y = height / 2;
