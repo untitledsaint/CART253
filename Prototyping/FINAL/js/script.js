@@ -119,7 +119,15 @@ function drawStartScreen() {
     text("WOULD YOU KINDLY?", 500, 725);
 
     rectMode(CENTER);
-    fill(20);
+    //changes button color on mouse hover
+    if (mouseX > 350 && mouseX < 650 &&
+        mouseY > 750 && mouseY <820) {
+            fill(70);
+        }
+        else {
+            fill(20);
+        }
+    //button
     rect(500, 785, 300, 70);
 
 
@@ -127,9 +135,10 @@ function drawStartScreen() {
     textSize(20);
     text("OPEN FILE", 500, 785);
 
+    // little message when mouse is hovered on
    fill(20);
    textSize(12);
-   text("FOR EYES ONLY", 500, 800);
+   text("FOR EYES ONLY", 500, 810);
    
    pop();
 }
@@ -208,7 +217,10 @@ noStroke();
 fill(255);
 textSize(15);
 textAlign(CENTER, CENTER);
-text(dialogues[currentDialogue], 500, 500);
+
+rectMode(CORNER);
+
+text('"' + dialogues[currentDialogue] + '"', 180, 430, 640, 140);
 
 }
 
@@ -234,6 +246,15 @@ function mousePressed() {
         currentDialogue = 0;
     }
 }
+
+// when pressing escape key it returns to the start screen
+}
+function keyPressed() {
+
+    if (keyCode === ESCAPE) {
+
+        currentScreen = "start";
+    }
 }
 
 
