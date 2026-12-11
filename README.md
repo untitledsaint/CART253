@@ -112,8 +112,8 @@ welcome welcome, here you will find any prototypes, projects and experiments tha
 
 ## FINAL prototype 
 ![Image](images/FINAL-PROT1:2.png)
-![Image](images/FINAL-PROT2:3.png)
-### [//FINAL prototype](https://untitledsaint.github.io/CART253/Prototyping/FINAL/final-prototype/)
+![Image](images/FINAL-PROT2:2.png)
+### [//FINAL prototype](https://untitledsaint.github.io/CART253/Prototyping/FINAL/)
 [PROTOTYPE CODE](https://github.com/untitledsaint/CART253/tree/main/Prototyping/FINAL/)
 
 
