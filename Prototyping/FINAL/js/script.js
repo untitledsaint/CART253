@@ -70,6 +70,10 @@ function draw(){
             drawChoices();
         }
     }
+    //displays the assessment screen once the dialogue is exhausted
+    else if (currentScreen === "assessment") {
+        drawAssessment();
+    }
 }
 
 //makes the start screen 
@@ -299,6 +303,7 @@ function drawChoices() {
     }
 
     rect(320, 650, 300, 70);
+
     //changes the color of the do not resist button when hovered on
     if (mouseX > 530 && mouseX < 830 &&
         mouseY > 615 && mouseY < 685) {
@@ -326,14 +331,96 @@ function advanceDialogue() {
 
     currentDialogue++;
 
-    //when dialogue is exhausted, it returns to the first one of the array.
+    //when dialogue is exhausted, displays the assessment instead of looping
     if (currentDialogue >= dialogues.length) {
-        currentDialogue = 0;
-
-        //resets the counters when the dialogue loops back to the beginning
-        resistCount = 0;
-        cooperateCount = 0;
+        currentScreen = "assessment";
     }
+}
+
+//draws the final assessment screen
+function drawAssessment() {
+
+    //keeps the assessment drawing settings apart from the rest
+    push();
+    colorMode(RGB);
+    rectMode(CORNER);
+    textFont("monospace");
+
+    //draws the background paper doc like the start screen
+    noStroke();
+    fill(214, 211, 198);
+    rect(150, 80, 700, 840);
+
+    //classified stamp
+    noFill();
+    stroke(135, 60, 53);
+    strokeWeight(3);
+    rect(340, 125, 320, 55);
+
+    noStroke();
+    fill(132, 60, 53);
+    textSize(28);
+    textAlign(CENTER, CENTER);
+    text("CLASSIFIED", 500, 152);
+
+    //assessment document heading
+    fill(20);
+    textAlign(LEFT, CENTER);
+    textSize(28);
+    text("FINAL ASSESSMENT", 210, 240);
+
+    textSize(18);
+    text("SUBJECT RECORD / 009", 210, 280);
+
+    stroke(20);
+    strokeWeight(1);
+    line(210, 310, 790, 310);
+
+    //displays the amount of times each choice was selected
+    noStroke();
+    textSize(20);
+    text("RESISTANCE RESPONSES: " + resistCount, 210, 365);
+    text("COOPERATION RESPONSES: " + cooperateCount, 210, 415);
+
+    //adds both counters together to display the total responses
+    text("TOTAL RESPONSES: " + (resistCount + cooperateCount), 210, 465);
+
+    //mini loop to make rows of censored bars
+    for (let y = 510; y < 620; y += 38) {
+        rect(210, y, 790 - y / 2, 22);
+    }
+
+    //displays the final message
+    textAlign(CENTER, CENTER);
+    textSize(24);
+    text("SESSION CONCLUDED", 500, 675);
+
+    textSize(10);
+    text("Power is in tearing human minds to pieces and putting them together again in new shapes of your own choosing.", 500, 710);
+
+    rectMode(CENTER);
+
+    //changes the color of the close file button when hovered on
+    if (mouseX > 350 && mouseX < 650 &&
+        mouseY > 750 && mouseY < 820) {
+        fill(70);
+    }
+    else {
+        fill(20);
+    }
+
+    //close file button
+    rect(500, 785, 300, 70);
+
+    fill(255);
+    textSize(20);
+    text("CLOSE FILE", 500, 785);
+
+    fill(20);
+    textSize(12);
+    text("PSYCHOLOGICAL EVALUATION", 500, 855);
+
+    pop();
 }
 
 //advances dialogue after clicking
@@ -385,6 +472,18 @@ function mousePressed() {
         //advances dialogue normally if no choice is required
         else {
             advanceDialogue();
+        }
+    }
+
+    //checks if the user is on the assessment screen
+    else if (currentScreen === "assessment") {
+
+        //checks if the user clicked the close file button
+        if (mouseX > 350 && mouseX < 650 &&
+            mouseY > 750 && mouseY < 820) {
+
+            //returns the user to the start screen
+            currentScreen = "start";
         }
     }
 
