@@ -27,6 +27,7 @@ let backgroundPatterns = [0, 1, 2, 1, 0];
 //shows what screen is displayed
 let currentScreen = "start";
 
+//tracks the screen switching
 let  screenSwitch = 0;
 
 
@@ -58,6 +59,56 @@ else if (currentScreen ==="experience") {
 }
 //makes the start screen 
 function drawStartScreen() {
+
+    // keeps file drawing settings appart from the rest
+    push ();
+    colorMode(RGB);
+    rectMode(CORNER);
+    textFont("monospace");
+
+// draws background paper doc 
+    noStroke();
+    fill(214, 211, 198);
+    rect(150, 80, 700, 840);
+
+    //classified stamp
+    noFill();
+    stroke(135, 60, 53);
+    strokeWeight(3);
+    rect(340, 125, 320, 55);
+
+    noStroke();
+    fill(132, 60, 53);
+    textSize(28);
+    textAlign(CENTER, CENTER);
+    text("CLASSIFIED", 500, 152);
+
+    //document heading
+    fill(20);
+    textAlign(LEFT, CENTER);
+    textSize(28);
+    text("PROJECT MKULTRA", 210, 240);
+
+    textSize(18);
+    text("TOTAL MIND RECONSTRUCTION / 009", 210, 280);
+
+    stroke(20);
+    strokeWeight(1);
+    line(210, 310, 790, 310);
+
+    //doc info about subject etc
+   nostroke();
+   textSize(20);
+   text("FILE NUMBER", 210, 355);
+   text("SUBJECT", 210, 415);
+   text("EXPERIMENTAL RECORD", 210, 475);
+
+   //redacted censor bars
+   rect(405, 340, 320, 30);
+   rect(350, 400, 410, 30);
+
+   
+
     noStroke();
     fill(255);
     textAlign(CENTER, CENTER);
@@ -109,19 +160,19 @@ function drawStartScreen() {
                 
                 //very thin and stretched circle, which is basically the lines you see
 
-                rotate(frameCount * 1 / 100);
+                rotate(screenSwitch * 1 / 100);
                 ellipse(10, 30, 0.6, 333);
 
                 }
                 // second background pattern
                 else if (currentPattern === 1) {
                     //rotates and scales ellipses
-                    rotate(frameCount * 0.006 + x * 0.01 + y * 0.004);
+                    rotate(screenSwitch * 0.006 + x * 0.01 + y * 0.004);
                     ellipse(10, 30, 0.8, 333);
                 }
                 // third background pattern
                 else if (currentPattern === 2) {
-                    rotate(frameCount * 0.004 + (x - y) * 0.008);
+                    rotate(screenSwitch * 0.004 + (x - y) * 0.008);
                     noFill();
                     stroke(backgroundColours[currentDialogue], 80, 80);
                     strokeWeight(1);
@@ -157,6 +208,19 @@ text(dialogues[currentDialogue], 500, 500);
 
 //advances dialogue after clicking
 function mousePressed() {
+// checks if the user is on start screen
+    if (currentScreen === "start"){
+
+        // checks if user clicked 'OPEN FILE' button
+    if (mouseX > 350 && mouseX < 650 &&
+        mouseY > 750 && mouseY <820) {
+            currentScreen = "experience";
+            currentDialogue = 0;
+            screenSwitch = 0;
+        }
+    }
+    // makes sure dialogue advances only after the user clicks the open file button
+    else if (currentScreen === "experience") {
     currentDialogue++;
 
     //when dialogue is exhausted, it returns to the first one of the array.
@@ -164,7 +228,7 @@ function mousePressed() {
         currentDialogue = 0;
     }
 }
-
+}
 
 
 
