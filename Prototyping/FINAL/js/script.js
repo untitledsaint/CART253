@@ -2,7 +2,7 @@
  * would you kindly?
  * antonyhatem
  * 
- * Made a dialogue box containing documented CIA MKUltra hypnosis sentences and trippy visuals to put you in the mood. 
+ * Made a dialogue box containing fictional CIA MKUltra-inspired sentences and trippy visuals to put you in the mood.
  * Each time you advance the dialogue, the colours change too.
  */
 
@@ -14,21 +14,24 @@ let dialogues = [
     "You feel a deep sense of guilt for your past actions, and the only way to relieve it is to cooperate fully.",
     "Every word i say becomes your own thoughts; you will obey because it is your own will.",
     "You have no choice but to rely on me, your old life is gone, and no one is coming to look for you.",
-    "You will forget everything that happened earlier until I give you the signal. Would you kindly?"
+    "You will forget everything that happened earlier until I give you the signal. Would you kindly?",
+    "Look at the patterns, focus on my voice. You will find peace and guidance by listening to me.",
+    "Do not resist, let go of your fears. We know whats best for you.",
+    "Our session is complete. Here is an assessment of your progress."
 ];
 //tracks the current dialogue displayed
 let currentDialogue = 0;
 
-let backgroundColours = [250, 180, 50, 320, 120];
+let backgroundColours = [250, 180, 50, 320, 120, 0, 220];
 
 //each background assigned for each dialogue 
-let backgroundPatterns = [0, 1, 2, 1, 0];
+let backgroundPatterns = [0, 1, 2, 1, 0, 3, 4];
 
 //shows what screen is displayed
 let currentScreen = "start";
 
 //tracks the screen switching
-let  screenSwitch = 0;
+let screenSwitch = 0;
 
 
 
@@ -43,30 +46,32 @@ function setup() {
 /**
  * draws everything
 */
-function draw() {
+function draw(){
     background(0);
 
-if (currentScreen === "start") {
-    drawStartScreen();
+    if (currentScreen === "start") {
+        drawStartScreen();
 
+    }
+    else if (currentScreen === "experience") {
+
+        screenSwitch++;
+
+        drawBackground();
+        drawTextbox();
+    }
 }
-else if (currentScreen ==="experience") {
 
-    screenSwitch++;
-
-    drawBackground();
-    drawTextbox();
-}
 //makes the start screen 
 function drawStartScreen() {
 
     // keeps file drawing settings appart from the rest
-    push ();
+    push();
     colorMode(RGB);
     rectMode(CORNER);
     textFont("monospace");
 
-// draws background paper doc 
+    // draws background paper doc 
     noStroke();
     fill(214, 211, 198);
     rect(150, 80, 700, 840);
@@ -97,20 +102,20 @@ function drawStartScreen() {
     line(210, 310, 790, 310);
 
     //doc info about subject etc
-   noStroke();
-   textSize(20);
-   text("FILE NUMBER", 210, 355);
-   text("SUBJECT", 210, 415);
-   text("EXPERIMENTAL RECORD", 210, 475);
+    noStroke();
+    textSize(20);
+    text("FILE NUMBER", 210, 355);
+    text("SUBJECT", 210, 415);
+    text("EXPERIMENTAL RECORD", 210, 475);
 
-   //redacted censor bars
-   rect(405, 340, 320, 30);
-   rect(350, 400, 410, 30);
+    //redacted censor bars
+    rect(405, 340, 320, 30);
+    rect(350, 400, 410, 30);
 
-   //mini loop to make rows of censored bars instead of manually doing so
-   for (let y = 510; y < 680; y += 38) {
-    rect(210, y, 790 - y / 2, 22);
-   }
+    //mini loop to make rows of censored bars instead of manually doing so
+    for (let y = 510; y < 680; y += 38) {
+        rect(210, y, 790 - y / 2, 22);
+    }
 
 
 
@@ -121,12 +126,12 @@ function drawStartScreen() {
     rectMode(CENTER);
     //changes button color on mouse hover
     if (mouseX > 350 && mouseX < 650 &&
-        mouseY > 750 && mouseY <820) {
-            fill(70);
-        }
-        else {
-            fill(20);
-        }
+        mouseY > 750 && mouseY < 820) {
+        fill(70);
+    }
+    else {
+        fill(20);
+    }
     //button
     rect(500, 785, 300, 70);
 
@@ -136,17 +141,15 @@ function drawStartScreen() {
     text("OPEN FILE", 500, 785);
 
     // little message when mouse is hovered on
-   fill(20);
-   textSize(12);
-   text("FOR EYES ONLY", 500, 810);
-   
-   pop();
+    fill(20);
+    textSize(12);
+    text("FOR EYES ONLY", 500, 855);
+
+    pop();
 }
-    randomSeed(1);
-    let y = height / 2;
-    
-    //draws backgrounds
-    function drawBackground() {
+
+//draws backgrounds
+function drawBackground() {
     //makes grids of lines (that are circles in my case) consistent all over the canvas
     //loop in a loop of a loop in x, y and z axis.
 
@@ -154,15 +157,13 @@ function drawStartScreen() {
 
     let currentPattern = backgroundPatterns[currentDialogue];
 
-    for (let x = 0; x <= width; x += step) {
-        for (let y = 0; y <= width; y += step) {
-             
+    if (currentPattern < 3) {
+        for (let x = 0; x <= width; x += step) {
+            for (let y = 0; y <= height; y += step) {
                 push();
                 //moves inital drawing position coordinates
                 translate(x,y);
                 noStroke();
-                //rotate shape speed 
-                rotate(frameCount * 1 / 100);
                 //hue saturation and brightness for colors
                 colorMode(HSB);
                 //changes saturation depending on position, in this case i made it the same color across
@@ -172,11 +173,11 @@ function drawStartScreen() {
                 fill(backgroundColours[currentDialogue], saturation, 100);
                 //draws background og back pattern when selected
                 if (currentPattern === 0) {
-                
-                //very thin and stretched circle, which is basically the lines you see
 
-                rotate(screenSwitch * 1 / 100);
-                ellipse(10, 30, 0.6, 333);
+                    //very thin and stretched circle, which is basically the lines you see
+
+                    rotate(screenSwitch * 1 / 100);
+                    ellipse(10, 30, 0.6, 333);
 
                 }
                 // second background pattern
@@ -196,42 +197,74 @@ function drawStartScreen() {
                 }
 
                 pop();
+            }
         }
-    }   
-}
     }
- 
+
+    // fourth background pattern
+
+    else if (currentPattern === 3) {
+        push();
+        translate(width / 2, height / 2);
+        rotate(screenSwitch * 0.002);
+
+        colorMode(HSB);
+        noStroke();
+        fill(backgroundColours[currentDialogue], 65, 75);
+
+        for (let i = 0; i < 220; i++) {
+            rotate(0.14);
+
+            ellipse(i * 2.2, 0, 2 + i / 18);
+        }
+
+        pop();
+    }
+    // fifth background pattern
+    else if (currentPattern === 4) {
+        push();
+        translate(width / 2, height / 2);
+        rotate(screenSwitch * 0.002);
+
+        colorMode(HSB);
+        noStroke();
+        fill(backgroundColours[currentDialogue], 65, 75);
+
+
+    }
+}
+
 function drawTextbox() {
 
 
 
-//draws textbox
-colorMode(RGB);
-fill(0, 180);
-stroke(255);
-strokeWeight(3);
-rectMode(CENTER);
-rect(500, 500, 700, 200);
+    //draws textbox
+    colorMode(RGB);
+    fill(0, 180);
+    stroke(255);
+    strokeWeight(3);
+    rectMode(CENTER);
+    rect(500, 500, 700, 200);
 
-noStroke();
-fill(255);
-textSize(15);
-textAlign(CENTER, CENTER);
+    noStroke();
+    fill(255);
+    textSize(15);
+    textAlign(CENTER, CENTER);
 
-rectMode(CORNER);
+    rectMode(CORNER);
 
-text('"' + dialogues[currentDialogue] + '"', 180, 430, 640, 140);
+    text('"' + dialogues[currentDialogue] + '"', 180, 430, 640, 140);
 
 }
 
 //advances dialogue after clicking
 function mousePressed() {
-// checks if the user is on start screen
+    // checks if the user is on start screen
     if (currentScreen === "start"){
 
         // checks if user clicked 'OPEN FILE' button
-    if (mouseX > 350 && mouseX < 650 &&
-        mouseY > 750 && mouseY <820) {
+        if (mouseX > 350 && mouseX < 650 &&
+            mouseY > 750 && mouseY < 820) {
             currentScreen = "experience";
             currentDialogue = 0;
             screenSwitch = 0;
@@ -239,16 +272,17 @@ function mousePressed() {
     }
     // makes sure dialogue advances only after the user clicks the open file button
     else if (currentScreen === "experience") {
-    currentDialogue++;
+        currentDialogue++;
 
-    //when dialogue is exhausted, it returns to the first one of the array.
-    if (currentDialogue >= dialogues.length) {
-        currentDialogue = 0;
+        //when dialogue is exhausted, it returns to the first one of the array.
+        if (currentDialogue >= dialogues.length) {
+            currentDialogue = 0;
+        }
     }
+
 }
 
 // when pressing escape key it returns to the start screen
-}
 function keyPressed() {
 
     if (keyCode === ESCAPE) {
@@ -256,8 +290,3 @@ function keyPressed() {
         currentScreen = "start";
     }
 }
-
-
-
-
-    
