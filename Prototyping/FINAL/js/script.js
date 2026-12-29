@@ -1,9 +1,11 @@
 /**
- * would you kindly?
+ * would you kindly? (EXPANDED)
  * antonyhatem
  * 
- * Made a dialogue box containing fictional CIA MKUltra-inspired sentences and trippy visuals to put you in the mood.
- * Each time you advance the dialogue, the colours change too.
+ * A linear psychological evaluation experience where you the user are victim to the MKUltra brainwashing program.
+ * You are being subjected to a series of manipulative prompts where you have the choice to accept or reject your
+ * state of being. Hypnotic visuals are used to enhance the experience and induce this trance-like state upon
+ * you. A final assessment will determine your compliance. 
  */
 
 "use strict";
